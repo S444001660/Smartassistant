@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة المعلومات — المساعد الأكاديمي</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+
+<body class="app" data-theme="auto" data-page="dashboard">
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"></span>
+        <span class="brand-name">المساعد الأكاديمي</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-toggle" aria-expanded="false">☰</button>
+        <ul id="main-menu">
+          <li><a href="dashboard.html">اللوحة</a></li>
+          <li><a href="chat.html">الدردشة</a></li>
+          <li><a href="gpa.html">المعدل</a></li>
+          <li><a href="plan.html">الخطة</a></li>
+          <li><a href="locations.html">القاعات</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-ghost">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main" style="min-height: 90vh;">
+    
+    <div class="tech-bg"></div>
+    <div class="aurora-blob blob-1" style="opacity:0.2;"></div>
+    <div class="aurora-blob blob-2" style="opacity:0.2;"></div>
+
+    <section class="section" style="padding-top: 40px;">
+      <div class="container">
+        
+        <div class="section-head animate-block" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:20px; margin-bottom:30px;">
+          <div>
+            <h2 class="h2" style="margin-bottom:5px;">لوحة المعلومات 📊</h2>
+            <p class="muted">أهلاً بك، إليك ملخص أدائك لهذا الأسبوع.</p>
+          </div>
+          
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-ghost" style="font-size:0.9rem;">هذا الأسبوع</button>
+            <button class="btn-ghost" style="font-size:0.9rem;">الشهر</button>
+          </div>
+        </div>
+
+        <!-- الكروت العلوية -->
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 30px;">
+          
+          <!-- المعدل الحالي -->
+          <article class="card animate-block delay-1">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+              <h3 class="h3" style="font-size:1rem; color:var(--muted);">المعدل الحالي</h3>
+              <span style="font-size:1.2rem;">📈</span>
+            </div>
+            <div class="stat" style="color:var(--fg);">
+              <span id="dashCurrentGpa">—</span>
+              <span style="font-size:0.6em; opacity:0.6;">/5</span>
+            </div>
+            <div id="dashGpaDelta" style="font-size:0.85rem; color:var(--muted); margin-top:5px;">
+              أدخل بياناتك من صفحة البروفايل / المعدل.
+            </div>
+          </article>
+
+          <!-- المعدل المتوقع -->
+          <article class="card animate-block delay-2" style="border-color:var(--accent);">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+              <h3 class="h3" style="font-size:1rem; color:var(--accent);">المعدل المتوقع</h3>
+              <span style="font-size:1.2rem;">🎯</span>
+            </div>
+            <div class="stat" style="color:var(--accent);">
+              <span id="dashExpectedGpa">—</span>
+              <span style="font-size:0.6em; opacity:0.6;">/5</span>
+            </div>
+            <div id="dashExpectedHint" style="font-size:0.85rem; color:var(--muted); margin-top:5px;">
+              بانتظار تحديد الهدف في البروفايل.
+            </div>
+          </article>
+
+          <!-- ساعات منجزة / مخططة -->
+          <article class="card animate-block delay-3">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+              <h3 class="h3" style="font-size:1rem; color:var(--muted);">ساعات الخطة</h3>
+              <span style="font-size:1.2rem;">⏳</span>
+            </div>
+            <div class="stat" style="color:var(--fg);">
+              <span id="dashHoursValue">0</span>
+            </div>
+            <div id="dashHoursText" style="font-size:0.85rem; color:var(--muted); margin-top:5px;">
+              لا توجد خطة حتى الآن.
+            </div>
+          </article>
+
+          <!-- تنبيهات نشطة (اختبارات قريبة) -->
+          <article class="card animate-block delay-3">
+            <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+              <h3 class="h3" style="font-size:1rem; color:var(--muted);">تنبيهات نشطة</h3>
+              <span style="font-size:1.2rem;">🔔</span>
+            </div>
+            <div class="stat" style="color:var(--danger);">
+              <span id="dashAlertsCount">0</span>
+            </div>
+            <div id="dashAlertsText" style="font-size:0.85rem; color:var(--muted); margin-top:5px;">
+              لا توجد اختبارات قريبة.
+            </div>
+          </article>
+        </div>
+
+        <!-- الرسم + أهداف المواد -->
+        <div class="grid grid-2" style="margin-bottom: 30px; align-items:start;">
+          
+          <div class="card animate-block delay-2" style="min-height:320px; display:flex; flex-direction:column;">
+            <header style="margin-bottom:20px;">
+              <h3 class="h3">تقدم المعدل التراكمي</h3>
+              <p class="muted" style="font-size:0.9rem;">تطورك من الفصول السابقة باتجاه الهدف</p>
+            </header>
+            <div class="chart-placeholder" style="flex:1; width:100%; position:relative;">
+              <!-- يتم حقن الكانفس هنا بالجافاسكربت -->
+            </div>
+          </div>
+
+          <aside class="card animate-block delay-3">
+            <header style="margin-bottom:20px;">
+              <h3 class="h3">أهداف المواد</h3>
+              <p class="muted" style="font-size:0.9rem;">نسبة الإنجاز الحالية مقارنة بالهدف</p>
+            </header>
+            
+            <div id="dashCourseGoals" style="display:flex; flex-direction:column; gap:24px;">
+              <p class="muted" style="font-size:0.85rem;">أضف موادك وأهداف التقدم من صفحة البروفايل ليتم عرضها هنا.</p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- آخر الدرجات + المهام القادمة -->
+        <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:20px;">
+          
+          <!-- جدول الدرجات (حالياً ثابت / ديكور) -->
+          <article class="card animate-block delay-1" style="grid-column: span 2;">
+            <h3 class="h3" style="margin-bottom:15px;">آخر الدرجات المرصودة</h3>
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse: collapse; min-width: 500px;">
+                <thead>
+                  <tr style="border-bottom:1px solid var(--border); color:var(--muted); font-size:0.9rem;">
+                    <th style="text-align:right; padding:12px;">المقرر</th>
+                    <th style="text-align:right; padding:12px;">نوع التقييم</th>
+                    <th style="text-align:center; padding:12px;">الدرجة</th>
+                    <th style="text-align:left; padding:12px;">التاريخ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:14px; font-weight:600;">هياكل بيانات</td>
+                    <td style="padding:14px; color:var(--muted);">اختبار قصير 1</td>
+                    <td style="padding:14px; text-align:center;"><span class="pill" style="color:var(--success); background:rgba(16,185,129,0.1); border:none;">B+</span></td>
+                    <td style="padding:14px; text-align:left; color:var(--muted);">الإثنين</td>
+                  </tr>
+                  <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:14px; font-weight:600;">ذكاء اصطناعي</td>
+                    <td style="padding:14px; color:var(--muted);">مشروع عملي</td>
+                    <td style="padding:14px; text-align:center;"><span class="pill" style="color:var(--accent); background:rgba(79,70,229,0.1); border:none;">A</span></td>
+                    <td style="padding:14px; text-align:left; color:var(--muted);">أمس</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:14px; font-weight:600;">قواعد بيانات</td>
+                    <td style="padding:14px; color:var(--muted);">واجب منزلي</td>
+                    <td style="padding:14px; text-align:center;"><span class="pill" style="color:var(--accent-2); background:rgba(6,182,212,0.1); border:none;">A-</span></td>
+                    <td style="padding:14px; text-align:left; color:var(--muted);">اليوم</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- مهام قادمة من الخطة -->
+          <aside class="card animate-block delay-2">
+            <h3 class="h3" style="margin-bottom:15px;">مهام قادمة</h3>
+            <ul id="dashUpcomingList" style="display:flex; flex-direction:column; gap:12px;">
+              <li class="muted" style="font-size:0.85rem;">لا توجد مهام مجدولة بعد. أنشئ خطة من صفحة الخطة أو عبر الدردشة.</li>
+            </ul>
+          </aside>
+
+        </div>
+
+        <!-- بانر تحت -->
+        <div class="card animate-block delay-3" style="margin-top:30px; background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:white; border:none;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+            <div>
+              <h3 class="h3" style="margin-bottom:5px;">هل تحتاج مساعدة عاجلة؟</h3>
+              <p style="opacity:0.9; font-size:0.95rem;">المساعد الذكي جاهز للإجابة على استفساراتك الآن.</p>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a href="chat.html" class="btn-ghost" style="background:white; color:var(--accent);">بدء المحادثة</a>
+              <a href="gpa.html" class="btn-ghost" style="background:rgba(255,255,255,0.2); color:white;">حاسبة المعدل</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container foot-inner" style="justify-content:center; text-align:center; padding:40px 0; color:var(--muted);">
+      © <span id="year"></span> — المساعد الأكاديمي الذكي
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

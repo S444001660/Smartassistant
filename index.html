@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المساعد الأكاديمي الذكي — الرئيسية</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+
+<body class="app" data-theme="auto" data-page="home">
+  
+  <header class="app-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"></span>
+        <span class="brand-name">المساعد الأكاديمي</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-toggle" aria-expanded="false">☰</button>
+      <ul id="main-menu">
+        <li><a href="dashboard.html">اللوحة</a></li>
+        <li><a href="chat.html">الدردشة</a></li>
+        <li><a href="gpa.html">المعدل</a></li>
+        <li><a href="plan.html">الخطة</a></li>
+        <li><a href="locations.html">القاعات</a></li>
+        <li><a href="profile.html" aria-current="page">البروفايل</a></li>
+      </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-ghost">🌓</button>
+      </div>
+    </div>
+  </header>
+  <main id="content" class="app-main" style="overflow-x:hidden;">
+    
+    <section class="section full-bleed" style="padding-top: 100px; min-height: 85vh; display: flex; align-items: center;">
+      
+      <div class="tech-bg"></div>
+      <div class="aurora-blob blob-1"></div>
+      <div class="aurora-blob blob-2"></div>
+      
+      <div class="container grid grid-2" style="align-items: center;">
+        
+        <div class="hero-copy">
+          <div class="animate-block">
+            <span style="color:var(--accent); font-weight:700; background:rgba(99,102,241,0.1); padding:6px 12px; border-radius:99px; font-size:0.9rem;">✨ الذكاء الاصطناعي الأكاديمي</span>
+          </div>
+          
+          <h1 class="h1 animate-block delay-1" style="margin-top:20px;">
+            رفيقك الذكي<br>
+            <span style="background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">في الرحلة الجامعية.</span>
+          </h1>
+          
+          <p class="lead animate-block delay-2" style="font-size: 1.2rem; margin-bottom: 40px;">
+            منصة متكاملة تجمع لك المحادثة الذكية، حساب المعدل، وجداول المذاكرة في مكان واحد بتصميم عصري.
+          </p>
+
+          <div class="animate-block delay-3">
+            <a href="chat.html" class="btn-mega">💬 ابدأ المحادثة الآن</a>
+            
+            <div style="margin-top: 24px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <a href="gpa.html" class="btn-ghost">🧮 المعدل</a>
+              <a href="locations.html" class="btn-ghost">📍 القاعات</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual animate-block delay-2">
+          <div class="chat-mockup" style="max-width: 450px; margin: auto;">
+            <div class="glass-card" style="padding: 30px; border-radius: 30px; transform: rotate(-2deg);">
+              <div style="display:flex; align-items:center; gap:12px; margin-bottom:24px; border-bottom:1px solid rgba(0,0,0,0.05); padding-bottom:16px;">
+                <div style="width:40px; height:40px; background:var(--accent); border-radius:12px; display:grid; place-items:center; color:#fff;">🤖</div>
+                <div>
+                  <div style="font-weight:800;">المساعد الأكاديمي</div>
+                  <div style="font-size:0.8rem; color:var(--success);">متصل الآن</div>
+                </div>
+              </div>
+              
+              <div class="msg-bubble user">
+                أحتاج مساعدة في حساب المعدل لو سمحت..
+              </div>
+              
+              <div class="msg-bubble bot">
+                أهلاً بك! ولا يهمك، توجه لصفحة <strong>حاسبة المعدل</strong> أو أعطني درجاتك هنا وسأقوم بالحساب فوراً. 🚀
+              </div>
+
+              <div style="margin-top:20px; background:var(--bg); height:50px; border-radius:99px; display:flex; align-items:center; padding:0 20px; color:var(--muted); font-size:0.9rem; border:1px solid rgba(0,0,0,0.05);">
+                اكتب رسالتك هنا...
+                <div style="margin-right:auto; width:30px; height:30px; background:var(--accent); border-radius:50%; display:grid; place-items:center; color:#fff;">↑</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head animate-block" style="text-align:center; margin-bottom:50px;">
+          <h2 class="h2">أدوات احترافية</h2>
+          <p class="muted">كل ما تحتاجه للتميز الدراسي</p>
+        </div>
+
+        <div class="grid cards-3">
+          <article class="card animate-block delay-1">
+            <div style="font-size:2.5rem; margin-bottom:16px;">📊</div>
+            <h3 class="h3">لوحة المعلومات</h3>
+            <p class="muted" style="margin-bottom:20px">نظرة شاملة على تقدمك الأكاديمي والمهام.</p>
+            <a href="dashboard.html" style="color:var(--accent); font-weight:700;">عرض اللوحة ←</a>
+          </article>
+
+          <article class="card animate-block delay-2">
+            <div style="font-size:2.5rem; margin-bottom:16px;">🧮</div>
+            <h3 class="h3">حاسبة المعدل</h3>
+            <p class="muted" style="margin-bottom:20px">حساب دقيق للمعدل الفصلي والتراكمي 5.0/4.0.</p>
+            <a href="gpa.html" style="color:var(--accent); font-weight:700;">احسب الآن ←</a>
+          </article>
+
+          <article class="card animate-block delay-3">
+            <div style="font-size:2.5rem; margin-bottom:16px;">📅</div>
+            <h3 class="h3">خطة الدراسة</h3>
+            <p class="muted" style="margin-bottom:20px">أنشئ جداول مذاكرة ذكية بناءً على وقتك.</p>
+            <a href="plan.html" style="color:var(--accent); font-weight:700;">ابنِ خطتك ←</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-top:1px solid var(--border); background:rgba(255,255,255,0.5);">
+      <div class="container grid cards-3" style="text-align:center;">
+        <div class="animate-block delay-1">
+          <div class="h1" style="color:var(--accent); margin:0;">+24%</div>
+          <div class="muted">تحسن في الأداء</div>
+        </div>
+        <div class="animate-block delay-2">
+          <div class="h1" style="color:var(--accent-2); margin:0;">100%</div>
+          <div class="muted">خصوصية ومحلية</div>
+        </div>
+        <div class="animate-block delay-3">
+          <div class="h1" style="color:var(--fg); margin:0;">24/7</div>
+          <div class="muted">متاح دائماً</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="app-footer">
+    <div class="container" style="text-align:center; padding: 40px 0; color:var(--muted); font-size:0.9rem;">
+      © <span id="year"></span> — المساعد الأكاديمي الذكي
+    </div>
+  </footer>
+
+  <script src="assets/app.js" defer></script>
+</body>
+</html>

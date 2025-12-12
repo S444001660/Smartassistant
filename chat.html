@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المساعد الذكي — محادثة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&display=swap" rel="stylesheet">
+  
+  <!-- الربط بملف الستايل الشامل -->
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+
+<body class="app" data-theme="auto" data-page="chat">
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"></span>
+        <span class="brand-name">المساعد الأكاديمي</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-toggle" aria-expanded="false">☰</button>
+      <ul id="main-menu">
+        <li><a href="dashboard.html">اللوحة</a></li>
+        <li><a href="chat.html">الدردشة</a></li>
+        <li><a href="gpa.html">المعدل</a></li>
+        <li><a href="plan.html">الخطة</a></li>
+        <li><a href="locations.html">القاعات</a></li>
+      </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-ghost">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="chat-layout">
+    
+    <!-- الخلفية والشبكة -->
+    <div class="tech-bg"></div>
+    <div class="aurora-blob blob-1" style="opacity:0.15;"></div>
+    <div class="aurora-blob blob-2" style="opacity:0.15;"></div>
+
+    <!-- منطقة الرسائل -->
+<div class="chat-window">
+  <div class="messages-inner" id="chatBox">
+    
+    <!-- رسالة ترحيبية -->
+    <div class="msg-row bot animate-block">
+      <div class="avatar bot-avatar">🤖</div>
+      <div class="bubble">
+        أهلاً بك يا بطل! 👋
+        <br>أنا "المساعد الأكاديمي". هنا لمساعدتك في حساب المعدل، معرفة القاعات، والتخطيط.
+        <br><br><strong>كيف يمكنني خدمتك اليوم؟</strong>
+      </div>
+    </div>
+
+    <!-- مؤشر الكتابة -->
+    <div class="typing" id="typing">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+    </div>
+
+  </div>
+</div>
+
+    <!-- منطقة الكتابة العائمة -->
+    <div class="composer-area animate-block delay-1">
+      <div class="composer-container">
+        
+        <!-- الاقتراحات -->
+        <div class="suggestions" id="quickChips">
+          <button class="suggestion-pill">احسب معدلي 🧮</button>
+          <button class="suggestion-pill">وين قاعة 21-0.534؟ 📍</button>
+          <button class="suggestion-pill">سوي لي خطة مذاكرة 📅</button>
+          <button class="suggestion-pill">مين أنت؟ 🤔</button>
+        </div>
+
+        <!-- حقل الكبسولة -->
+        <div class="input-capsule">
+          <button class="btn-ghost" style="padding:0; width:40px; height:40px; border-radius:50%; display:grid; place-items:center; color:#64748b;" title="إرفاق">
+            📎
+          </button>
+          <textarea id="chatInput" rows="1" placeholder="اسألني عن أي شيء..."></textarea>
+          <button id="sendMsg" class="send-btn" title="إرسال">
+            <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+  <script src="assets/student-model.js"></script>
+  <script src="assets/engine.js"></script>
+  <script src="assets/chat-engine.js"></script>
+  <script src="assets/app.js" defer></script>
+  <script src="assets/UQUActions.js"></script>
+
+</body>
+</html>

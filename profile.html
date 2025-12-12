@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>المساعد الأكاديمي — إعداد البروفايل الذكي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+  <style>
+    .wizard-step { display: none; animation: fadeIn 0.4s ease; }
+    .wizard-step.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .step-indicator {
+      display: flex; justify-content: space-between; margin-bottom: 30px; position: relative;
+    }
+    .step-indicator::before {
+      content: ''; position: absolute; top: 15px; left: 0; right: 0; height: 3px; background: var(--border); z-index: 0;
+    }
+    .step-dot {
+      width: 32px; height: 32px; background: var(--surface); border: 2px solid var(--border); border-radius: 50%;
+      display: grid; place-items: center; font-weight: 700; color: var(--muted); position: relative; z-index: 1; transition: 0.3s;
+    }
+    .step-dot.active { border-color: var(--accent); color: var(--accent); background: #fff; box-shadow: 0 0 0 4px rgba(99,102,241,0.1); }
+    .step-dot.done { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .input-clean { width: 100%; background: var(--bg); border: 1px solid var(--border); padding: 12px; border-radius: 12px; font-family: inherit; margin-bottom: 10px; }
+    .input-clean:focus { border-color: var(--accent); outline: none; }
+    
+    .selection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+    .select-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 15px; text-align: center; cursor: pointer; transition: 0.2s;
+      font-size: 0.9rem;
+    }
+    .select-card:hover { border-color: var(--accent); background: rgba(99,102,241,0.05); }
+    .select-card.selected { background: var(--accent); color: white; border-color: var(--accent); }
+
+    .course-item { background: var(--bg); border: 1px solid var(--border); padding: 10px; border-radius: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+
+    .section-title-small {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .profile-banner {
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(79,70,229,0.08), rgba(6,182,212,0.06));
+      border: 1px solid rgba(148,163,184,0.4);
+      font-size: 0.85rem;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .profile-banner-icon {
+      font-size: 1.4rem;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+
+<body class="app" data-theme="auto" data-page="profile">
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"></span>
+        <span class="brand-name">المساعد الأكاديمي</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-toggle" aria-expanded="false">☰</button>
+        <ul id="main-menu">
+          <li><a href="dashboard.html">اللوحة</a></li>
+          <li><a href="chat.html">الدردشة</a></li>
+          <li><a href="gpa.html">المعدل</a></li>
+          <li><a href="plan.html">الخطة</a></li>
+          <li><a href="locations.html">القاعات</a></li>
+          <li><a href="profile.html" aria-current="page">البروفايل</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-ghost">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="section">
+      <div class="container" style="max-width: 900px;">
+        
+        <div class="card">
+          <!-- شريط توضيحي أعلى البروفايل -->
+          <div class="profile-banner">
+            <div class="profile-banner-icon">🧬</div>
+            <div>
+              <strong>هذا البروفايل هو عقل المساعد الأكاديمي.</strong>
+              <div class="muted" style="margin-top:4px;">
+                يتحكم في: مدة الجلسة، عدد أسابيع الفصل، المواد، صعوبة كل مادة، وتواريخ الاختبارات.
+                ويتم استخدامه تلقائياً في صفحة <strong>الخطة الدراسية</strong> و<strong>الدردشة</strong>.
+              </div>
+            </div>
+          </div>
+
+          <div class="step-indicator">
+            <div class="step-dot active" id="dot1">1</div>
+            <div class="step-dot" id="dot2">2</div>
+            <div class="step-dot" id="dot3">3</div>
+            <div class="step-dot" id="dot4">4</div>
+          </div>
+
+          <form id="wizardForm" onsubmit="return false;">
+            
+            <!-- STEP 1: بطاقة البيانات الأساسية + جزء من الأهداف -->
+            <div class="wizard-step active" id="step1">
+              <h2 class="h3">بطاقة البيانات الأساسية 👤</h2>
+              <p class="muted">نستخدم هذه المعلومات لتعريف الخطة والفصل وعدد أسابيعه.</p>
+              <br>
+
+              <div class="section-title-small">البيانات الشخصية والأكاديمية</div>
+
+              <label class="lbl">الاسم الكامل</label>
+              <input type="text" id="pName" class="input-clean" placeholder="مثال: عمر المعشي">
+
+              <div class="grid grid-2">
+                <div>
+                  <label class="lbl">الجامعة / الكلية (اختياري)</label>
+                  <input type="text" id="pUniversity" class="input-clean" placeholder="مثال: جامعة أم القرى — كلية الحاسب">
+                </div>
+                <div>
+                  <label class="lbl">التخصص</label>
+                  <input type="text" id="pMajor" class="input-clean" placeholder="علوم حاسب، هندسة، نظم معلومات...">
+                </div>
+              </div>
+
+              <div class="grid grid-2">
+                <div>
+                  <label class="lbl">المستوى / السنة الدراسية</label>
+                  <select id="pLevel" class="input-clean">
+                    <option value="1">الأول</option><option value="2">الثاني</option><option value="3">الثالث</option>
+                    <option value="4">الرابع</option><option value="5">الخامس</option><option value="6">السادس</option>
+                    <option value="7">السابع</option><option value="8">الثامن</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl">نوع دراستك</label>
+                  <select id="pStudyType" class="input-clean">
+                    <option value="regular" selected>منتظم (حضوري)</option>
+                    <option value="elearn">تعليم إلكتروني / عن بعد</option>
+                    <option value="mixed">مزيج بينهما</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-2">
+                <div>
+                  <label class="lbl">هل تعمل بجانب الدراسة؟</label>
+                  <select id="pWorkStatus" class="input-clean">
+                    <option value="nojob" selected>لا أعمل</option>
+                    <option value="parttime">دوام جزئي</option>
+                    <option value="fulltime">دوام كامل</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl">عدد أسابيع هذا الفصل</label>
+                  <input type="number" id="pWeeks" class="input-clean" min="4" max="25" value="16">
+                  <p class="muted" style="font-size: 0.75rem; margin-top:2px;">هذا سيتم استخدامه في صفحة الخطة بدلاً من رقم ثابت.</p>
+                </div>
+              </div>
+
+              <label class="lbl">تاريخ بداية الفصل الدراسي</label>
+              <input type="date" id="semStartDate" class="input-clean">
+              <p class="muted" style="font-size: 0.8rem;">نستخدمه لحساب أسابيع الخطة وزمن كل جلسة بدقة.</p>
+
+              <div class="section-title-small" style="margin-top:18px;">أهداف المعدل (goals)</div>
+
+              <!-- صف 1: المعدّل الحالي والمستهدف -->
+              <div class="grid grid-2">
+                <div>
+                  <label class="lbl">معدلك الحالي (GPA) — اختياري</label>
+                  <input type="number" step="0.01" min="0" max="5"
+                         id="pGpaNow" class="input-clean"
+                         placeholder="مثال: 3.25">
+                </div>
+                <div>
+                  <label class="lbl">المعدل المستهدف بنهاية الفصل</label>
+                  <input type="number" step="0.01" min="0" max="5"
+                         id="pGpaTarget" class="input-clean"
+                         placeholder="مثال: 3.75">
+                </div>
+              </div>
+
+              <!-- صف 2: الساعات المنجزة وإجمالي ساعات الخطة -->
+              <div class="grid grid-2">
+                <div>
+                  <label class="lbl">الساعات المنجزة حتى الآن</label>
+                  <input type="number" min="0"
+                         id="pEarnedHours" class="input-clean"
+                         placeholder="مثال: 90">
+                </div>
+                <div>
+                  <label class="lbl">إجمالي ساعات الخطة (كل المستويات)</label>
+                  <input type="number" min="0"
+                         id="pPlanHours" class="input-clean"
+                         placeholder="مثال: 130">
+                </div>
+              </div>
+
+              <!-- صف 3: ساعات خطة هذا الفصل -->
+              <div class="grid grid-2">
+                <div>
+                  <label class="lbl">ساعات خطة هذا الفصل الحالي</label>
+                  <input type="number" min="0"
+                         id="pTermPlanHours" class="input-clean"
+                         placeholder="مثال: 18">
+                  <p class="muted" style="font-size:0.75rem; margin-top:2px;">
+                    عدد الساعات المسجّلة رسميًا في هذا الترم (حسب خطتك الحالية).
+                  </p>
+                </div>
+              </div>
+
+              <div style="text-align: left; margin-top: 20px;">
+                <button class="btn-primary" onclick="nextStep(2)">التالي: أسلوب التعلّم ←</button>
+              </div>
+            </div>
+
+            <!-- STEP 2: بطاقة أسلوب التعلّم + أولوية الهدف -->
+            <div class="wizard-step" id="step2">
+              <h2 class="h3">بطاقة أسلوب التعلّم 🧠</h2>
+              <p class="muted">هذه البطاقة تضبط طريقة توزيع الجلسات وكمية التقدّم في كل مادة.</p>
+              <br>
+
+              <div class="section-title-small">سرعة التعلم والتركيز</div>
+              <label class="lbl">سرعة استيعابك للمعلومات</label>
+              <div class="selection-grid" id="speedOptions">
+                <div class="select-card" onclick="selectOption('speed', 'slow', this)">🐢 أحتاج وقت طويل لفهم المعلومة</div>
+                <div class="select-card selected" onclick="selectOption('speed', 'normal', this)">🐇 متوسط (سرعة عادية)</div>
+                <div class="select-card" onclick="selectOption('speed', 'fast', this)">🚀 ألتقط الفكرة بسرعة</div>
+              </div>
+              <input type="hidden" id="pSpeed" value="normal">
+              <br>
+
+              <label class="lbl">مدة الجلسة الواحدة (دقائق)</label>
+              <input type="range" id="pFocus" min="25" max="120" value="45" style="width:100%; margin-bottom:10px;" oninput="document.getElementById('focusVal').innerText = this.value + ' دقيقة'">
+              <div style="text-align:center; font-weight:bold; color:var(--accent);" id="focusVal">45 دقيقة</div>
+
+              <div class="grid grid-2" style="margin-top:10px;">
+                <div>
+                  <label class="lbl">أقصى عدد جلسات مذاكرة في اليوم (تقريبي)</label>
+                  <input type="number" id="pMaxDailySessions" class="input-clean" min="1" max="8" value="3">
+                </div>
+                <div>
+                  <label class="lbl">حد أقصى لساعات الدراسة الأسبوعية</label>
+                  <input type="number" id="pMaxWeeklyHours" class="input-clean" min="1" max="80" value="20">
+                </div>
+              </div>
+
+              <br>
+              <div class="section-title-small">فترة وبيئة المذاكرة</div>
+              <label class="lbl">وقت المذاكرة المفضل</label>
+              <div class="selection-grid">
+                <div class="select-card" onclick="selectOption('time', 'morning', this)">☀️ صباحاً</div>
+                <div class="select-card" onclick="selectOption('time', 'afternoon', this)">🌤 بعد الظهر / العصر</div>
+                <div class="select-card" onclick="selectOption('time', 'night', this)">🌙 مساءً / بعد العشاء</div>
+                <div class="select-card selected" onclick="selectOption('time', 'any', this)">🔄 حسب اليوم (مرن)</div>
+              </div>
+              <input type="hidden" id="pTime" value="any">
+              <br>
+
+              <label class="lbl">تفضّل المذاكرة في</label>
+              <div class="selection-grid">
+                <div class="select-card selected" onclick="selectOption('env', 'home', this)">🏠 البيت</div>
+                <div class="select-card" onclick="selectOption('env', 'library', this)">📚 المكتبة / الجامعة</div>
+                <div class="select-card" onclick="selectOption('env', 'mixed', this)">🔁 مزيج بينهما</div>
+              </div>
+              <input type="hidden" id="pEnv" value="home">
+              <br>
+
+              <div class="section-title-small">أسلوب الفهم والحفظ</div>
+
+              <label class="lbl">ما هو أسلوبك المفضل للتعلم؟</label>
+              <div class="selection-grid">
+                <div class="select-card" onclick="selectOption('style', 'reading', this)">📖 قراءة مذكرات / شرائح</div>
+                <div class="select-card" onclick="selectOption('style', 'videos', this)">🎥 فيديوهات ومحاضرات مسجلة</div>
+                <div class="select-card" onclick="selectOption('style', 'practice', this)">🧪 حل تمارين وأسئلة</div>
+                <div class="select-card selected" onclick="selectOption('style', 'mixed', this)">🔀 مزيج بين كل ما سبق</div>
+              </div>
+              <input type="hidden" id="pStyle" value="mixed">
+              <br>
+
+              <label class="lbl">كيف تفضّل التعامل مع المعلومة؟</label>
+              <div class="selection-grid">
+                <div class="select-card" onclick="selectOption('memorization', 'memorize', this)">🧠 أحفظ كما هي (تركيزي على الحفظ)</div>
+                <div class="select-card" onclick="selectOption('memorization', 'understand', this)">💡 أحب أفهم المفهوم ولو ما حفظت التفاصيل</div>
+                <div class="select-card selected" onclick="selectOption('memorization', 'both', this)">⚖️ مزيج بين الفهم والحفظ</div>
+              </div>
+              <input type="hidden" id="pMemorization" value="both">
+              <br>
+
+              <label class="lbl">تفضّل تذاكر وحدك أم مع غيرك؟</label>
+              <div class="selection-grid">
+                <div class="select-card selected" onclick="selectOption('group', 'solo', this)">🙋‍♂️ أفضل المذاكرة الفردية</div>
+                <div class="select-card" onclick="selectOption('group', 'group', this)">👥 مجموعات مذاكرة</div>
+                <div class="select-card" onclick="selectOption('group', 'mixed', this)">🔁 أحيانًا وحدي وأحيانًا مع مجموعة</div>
+              </div>
+              <input type="hidden" id="pGroup" value="solo">
+              <br>
+
+              <div class="section-title-small">بطاقة الأهداف (goals)</div>
+
+              <label class="lbl">هدفك الرئيسي هذا الفصل</label>
+              <div class="selection-grid">
+                <div class="select-card selected" onclick="selectOption('goal', 'raise', this)">📈 رفع المعدل</div>
+                <div class="select-card" onclick="selectOption('goal', 'keep', this)">📊 تثبيت المعدل الحالي</div>
+                <div class="select-card" onclick="selectOption('goal', 'focus-courses', this)">🎯 التركيز على مواد معينة</div>
+              </div>
+              <!-- هذا الحقل يتحول في الجافاسكربت إلى goals.priority -->
+              <input type="hidden" id="pGoal" value="raise">
+              <br>
+
+              <label class="lbl">درجة قلقك من الاختبارات (تقديرية)</label>
+              <input type="range" id="pStress" min="1" max="5" value="3" style="width:100%; margin-bottom:10px;" oninput="document.getElementById('stressVal').innerText = this.value + ' / 5'">
+              <div style="text-align:center; font-weight:bold; color:var(--accent);" id="stressVal">3 / 5</div>
+
+              <br>
+              <label class="lbl">هل هناك أيام أو أوقات لا تستطيع المذاكرة فيها عادة؟ (اختياري)</label>
+              <textarea id="pBlockedTimes" class="input-clean" rows="2" placeholder="مثال: الأحد مساءً بسبب العمل، الأربعاء بعد المغرب مشغول بالنادي..."></textarea>
+
+              <div style="display:flex; justify-content:space-between; margin-top: 30px;">
+                <button class="btn-ghost" onclick="prevStep(1)">السابق</button>
+                <button class="btn-primary" onclick="nextStep(3)">التالي: مواد الفصل ←</button>
+              </div>
+            </div>
+
+            <!-- STEP 3: بطاقة المواد (courses) -->
+            <div class="wizard-step" id="step3">
+              <h2 class="h3">بطاقة المواد 📚</h2>
+              <p class="muted">أضف مواد الفصل مع صعوبتها وتفاصيلها ليتم توليد الخطة تلقائياً.</p>
+              <br>
+              
+              <div style="background:var(--surface); padding:15px; border-radius:12px; border:1px dashed var(--border); margin-bottom:20px;">
+                <div class="grid grid-2">
+                  <input id="newCourseName" class="input-clean" placeholder="اسم المادة (مثال: ذكاء اصطناعي)">
+                  <input id="newCourseCode" class="input-clean" placeholder="كود المادة (اختياري)">
+                </div>
+                <div class="grid grid-2">
+                  <input id="newCourseCredits" type="number" min="1" max="6" class="input-clean" placeholder="عدد الساعات المعتمدة (مثال: 3)">
+                  <select id="newCourseType" class="input-clean">
+                    <option value="theory" selected>نظري</option>
+                    <option value="lab">عملي / معمل</option>
+                    <option value="project">مشروع</option>
+                  </select>
+                </div>
+                <div class="grid grid-2">
+                  <select id="newCourseDiff" class="input-clean">
+                    <option value="easy">سهلة</option>
+                    <option value="medium" selected>متوسطة</option>
+                    <option value="hard">دسمة/صعبة</option>
+                  </select>
+                  <input id="newCourseDate" type="date" class="input-clean" title="تاريخ الاختبار النهائي">
+                </div>
+                <div class="grid grid-2">
+                  <input id="newCourseCurrent" type="number" min="0" max="100" class="input-clean" value="0" placeholder="التقدم الحالي %">
+                  <input id="newCourseTarget" type="number" min="0" max="100" class="input-clean" value="100" placeholder="التقدم المستهدف % (عادة 100)">
+                </div>
+                <div style="text-align:left;">
+                  <button class="btn-ghost" onclick="addCourseToList()" style="border:1px solid var(--accent); color:var(--accent);">+ إضافة المادة للقائمة</button>
+                </div>
+              </div>
+
+              <div id="coursesListDisplay">
+                <p class="muted" style="text-align:center;">لم تضف مواد بعد.</p>
+              </div>
+
+              <div style="display:flex; justify-content:space-between; margin-top: 30px;">
+                <button class="btn-ghost" onclick="prevStep(2)">السابق</button>
+                <button class="btn-primary" onclick="nextStep(4)">التالي: مراجعة وحفظ ←</button>
+              </div>
+            </div>
+
+            <!-- STEP 4: شاشة النهاية -->
+            <div class="wizard-step" id="step4">
+              <div style="text-align:center; padding: 40px 0;">
+                <div style="font-size: 3rem; margin-bottom: 20px;">🎉</div>
+                <h2 class="h2">جاهز للانطلاق!</h2>
+                <p class="muted">سيستخدم المساعد الأكاديمي كل ما أدخلته لبناء خطة دراسية تعكس أسلوب تعلمك وظروفك.</p>
+                
+                <div class="card" style="margin: 20px auto; max-width: 450px; text-align: right;">
+                  <ul class="bullets">
+                    <li>تقدير عدد الجلسات لكل مادة بناءً على الصعوبة وسرعة التعلم.</li>
+                    <li>توزيع المواد حتى تواريخ الاختبارات مع مراعاة الأيام/الأوقات الصعبة.</li>
+                    <li>استخدام عدد أسابيع الفصل الذي حددته بدلاً من رقم ثابت.</li>
+                    <li>تغذية صفحة <strong>الخطة الدراسية</strong> تلقائياً ببروفايلك الجديد.</li>
+                  </ul>
+                </div>
+
+                <button class="btn-mega" onclick="saveProfileAndFinish()">✅ حفظ البروفايل وتحديث الخطة الذكية</button>
+                <br><br>
+                <button class="btn-ghost" onclick="prevStep(3)">عودة للتعديل</button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

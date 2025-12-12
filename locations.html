@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>المساعد الأكاديمي — الخريطة المتقدمة</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css" />
+
+</head>
+
+<body class="app" data-theme="auto" data-page="locations">
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"></span>
+        <span class="brand-name">المساعد الأكاديمي</span>
+      </a>
+      <nav class="nav">
+        <button class="nav-toggle" aria-expanded="false">☰</button>
+      <ul id="main-menu">
+        <li><a href="dashboard.html">اللوحة</a></li>
+        <li><a href="chat.html">الدردشة</a></li>
+        <li><a href="gpa.html">المعدل</a></li>
+        <li><a href="plan.html">الخطة</a></li>
+        <li><a href="locations.html">القاعات</a></li>
+      </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-ghost">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="map-interface">
+    
+    <aside class="sidebar-panel">
+      <div class="sidebar-scroll">
+        
+        <div>
+          <h1 class="h3" style="margin-bottom: 5px;">الباحث الذكي 🛰️</h1>
+          <p class="muted" style="font-size: 0.9rem;">نظام الملاحة الداخلي للحرم الجامعي.</p>
+        </div>
+
+        <div class="scanner-box">
+          <div class="scanner-beam"></div>
+          <span style="font-size: 1.2rem; color: var(--muted);">🔍</span>
+          <input type="text" id="roomInput" placeholder="أدخل الكود (مثال: 21-0.534)" 
+                 style="border:none; background:transparent; width:100%; outline:none; font-size:1rem; font-weight:600; color:var(--fg);">
+          <button id="searchBtn" style="background:var(--accent); color:fff; border:none; padding:8px; border-radius:8px; cursor:pointer;">بحث</button>
+        </div>
+
+        <div id="resultCard" class="result-holo-card">
+          <div class="holo-header">
+            <div>
+              <div class="status-badge status-open">🟢 مفتوح الآن</div>
+              <h2 class="h3" id="resTitle" style="margin-top:8px">معمل البرمجة 1</h2>
+              <p class="muted" id="resSubtitle" style="font-size:0.85rem">مبنى الحاسب • الدور الأرضي</p>
+            </div>
+            <div class="building-icon">🏢</div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <span class="info-label">رقم القاعة</span>
+              <span class="info-val" id="resRoomNum">534</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">المسافة</span>
+              <span class="info-val">~5 د</span>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button class="btn-icon primary" onclick="openMapLink()">
+              <span>🗺️</span> GOOGLE
+            </button>
+            <button class="btn-icon" onclick="copyResult()">
+              <span>📋</span> نسخ
+            </button>
+            <button class="btn-icon" onclick="toggleAR()">
+              <span>🕶️</span> AR View
+            </button>
+          </div>
+
+          <div class="qr-section">
+            <div class="qr-placeholder" id="qrImage"></div>
+            <p class="muted" style="font-size:0.8rem">امسح الكود للمشاركة مع الزملاء</p>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="h3" style="font-size:1rem; margin-bottom:15px; display:flex; justify-content:space-between;">
+            آخر العمليات
+            <button class="btn-ghost" style="padding:4px 8px; font-size:0.75rem" onclick="clearHistory()">مسح</button>
+          </h3>
+          <div class="history-list" id="historyList">
+            <div class="history-item" onclick="simulateSearch('14-2.105')">
+              <div class="h-icon">🕒</div>
+              <div style="flex:1">
+                <div style="font-weight:600; font-size:0.9rem">مبنى الهندسة (14)</div>
+                <div class="muted" style="font-size:0.75rem">القاعة 2.105</div>
+              </div>
+            </div>
+            <div class="history-item" onclick="simulateSearch('7-1.012')">
+              <div class="h-icon">🕒</div>
+              <div style="flex:1">
+                <div style="font-weight:600; font-size:0.9rem">العمادة (7)</div>
+                <div class="muted" style="font-size:0.75rem">مكتب 1.012</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <section class="map-stage">
+      <div style="position:absolute; top:20px; left:20px; z-index:10; display:flex; gap:10px;">
+        <button class="btn-ghost" style="background:var(--surface); box-shadow:var(--shadow-sm)" onclick="useMyLocation()">📍 موقعي</button>
+      </div>
+
+      <iframe id="mapFrame" class="map-frame-full" src="" loading="lazy"></iframe>
+      
+      <div id="mapPlaceholder" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bg); color:var(--muted); flex-direction:column; gap:15px;">
+        <div style="font-size:3rem; opacity:0.3">🗺️</div>
+        <p>ابحث عن قاعة لإظهارها على الخريطة</p>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

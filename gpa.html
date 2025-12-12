@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>حاسبة المعدل — المساعد الأكاديمي</title>
+
+  <!-- خط كايرو -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+  <!-- ملف التنسيقات العام -->
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+
+<body class="app" data-theme="auto" data-page="gpa">
+  
+  <!-- الهيدر الموحّد -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-logo"></span>
+        <span class="brand-name">المساعد الأكاديمي</span>
+        <span class="badge">UQU</span>
+      </a>
+
+      <nav class="nav">
+        <button class="nav-toggle" aria-expanded="false">☰</button>
+        <ul id="main-menu">
+          <li><a href="dashboard.html">اللوحة</a></li>
+          <li><a href="chat.html">الدردشة</a></li>
+          <li><a href="gpa.html" aria-current="page">المعدل</a></li>
+          <li><a href="plan.html">الخطة</a></li>
+          <li><a href="locations.html">القاعات</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="themeToggle" class="btn-ghost" type="button">🌓</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- محتوى الصفحة -->
+  <main class="app-main" style="min-height: 90vh;">
+    <!-- خلفية الشبكة والأورورا -->
+    <div class="tech-bg"></div>
+    <div class="aurora-blob blob-1" style="opacity:0.2;"></div>
+
+    <section class="section">
+      <div class="container">
+
+        <!-- هيدر صفحة المعدّل -->
+        <div class="gpa-page-header animate-block">
+          <div>
+            <div class="pill" style="margin-bottom:10px;">
+              <span>🧮</span>
+              <span>حاسبة المعدّل الذكية — UQU Academic Assistant</span>
+            </div>
+            <h2 class="h2" style="margin-bottom:6px;">راقب معدّلك لحظة بلحظة</h2>
+            <p class="muted">
+              أدخل المعدّل الحالي ومواد هذا الفصل، ودع النظام يحسب لك تلقائيّاً المعدّل الجديد،
+              معدل الترم، وعدد الساعات المتبقية في خطتك الأكاديمية.
+            </p>
+          </div>
+
+          <div class="gpa-tag-row">
+            <span class="gpa-badge-soft">⚡ تحديث فوري عند تغيير أي درجة</span>
+            <span class="gpa-badge-soft">🧠 متكاملة مع بياناتك الأكاديمية</span>
+          </div>
+        </div>
+
+        <!-- تخطيط عمودين: يسار إدخال البيانات – يمين لوحة الإحصائيات -->
+        <div class="grid grid-2 gpa-layout">
+          
+          <!-- العمود الأيسر: بيانات الطالب + مواد الترم -->
+          <div class="gpa-main-panel">
+            
+            <!-- بطاقة البيانات الحالية -->
+            <div class="card animate-block delay-1 gpa-card">
+              <div class="gpa-card-head">
+                <div>
+                  <h3 class="h3" style="margin-bottom:4px;">بياناتك الحالية</h3>
+                  <p class="muted" style="font-size:0.85rem;">
+                    هذه الأرقام تمثّل وضعك قبل إضافة درجات الفصل الحالي.
+                  </p>
+                </div>
+                <span class="gpa-badge-mini">الخطوة 1</span>
+              </div>
+
+              <div class="gpa-input-grid">
+                <div>
+                  <label class="lbl">المعدل التراكمي الحالي</label>
+                  <input
+                    type="number"
+                    id="curGpa"
+                    step="0.01"
+                    placeholder="مثلاً 3.50"
+                    style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px; font-weight:700; background:var(--bg); color:var(--fg);"
+                  >
+                </div>
+
+                <div>
+                  <label class="lbl">الساعات المنجزة حتى الآن</label>
+                  <input
+                    type="number"
+                    id="earnedHours"
+                    placeholder="مثلاً 60"
+                    style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px; font-weight:700; background:var(--bg); color:var(--fg);"
+                  >
+                </div>
+
+                <div>
+                  <label class="lbl">إجمالي ساعات الخطة</label>
+                  <input
+                    type="number"
+                    id="totalPlanHours"
+                    value="130"
+                    placeholder="مثلاً 130"
+                    style="width:100%; padding:10px; border:1px solid var(--border); border-radius:10px; font-weight:700; background:var(--bg); color:var(--fg);"
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- بطاقة مواد هذا الفصل -->
+            <div class="card animate-block delay-2 gpa-card" style="padding:0; overflow:hidden;">
+              <div class="gpa-card-head gpa-card-head-strip">
+                <div>
+                  <h3 class="h3" style="margin-bottom:4px; font-size:1rem;">مواد هذا الفصل</h3>
+                  <p class="muted" style="font-size:0.8rem;">
+                    أضف كل مادة مع عدد ساعاتها والتقدير المتوقع أو النهائي.
+                  </p>
+                </div>
+                <button id="addCourse" class="btn-primary" type="button"
+                        style="padding:6px 16px; font-size:0.85rem; border-radius:10px;">
+                  + إضافة مادة
+                </button>
+              </div>
+
+              <div id="coursesWrap"
+                   style="padding:20px; display:flex; flex-direction:column; gap:10px;">
+                <!-- الصفوف تُنشأ ديناميكياً من خلال GPAController في app.js -->
+              </div>
+            </div>
+
+          </div>
+
+          <!-- العمود الأيمن: لوحة الإحصائيات -->
+          <aside class="gpa-side-panel animate-block delay-3">
+            
+            <!-- البطاقة الرئيسية: المعدّل الجديد -->
+            <div class="card glass-card gpa-main-metric">
+              <div class="gpa-main-metric-top">
+                <div>
+                  <p style="font-size:0.8rem; opacity:0.85; margin-bottom:4px;">
+                    المعدّل التراكمي بعد هذا الفصل
+                  </p>
+                  <div id="newGpa"
+                       style="font-size:3.8rem; font-weight:900; line-height:1;">
+                    0.00
+                  </div>
+                  <p style="font-size:0.8rem; margin-top:8px; opacity:0.85;">
+                    يتم تحديث هذه القيمة مباشرة مع أي تعديل في المواد أو الدرجات.
+                  </p>
+                </div>
+                <div class="gpa-main-badge">
+                  <span>📊</span>
+                  <span>حساب لحظي</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- شبكة الإحصائيات الثانوية -->
+            <div class="grid gpa-stats-grid">
+              <div class="card gpa-stat-card">
+                <div class="muted" style="font-size:0.8rem;">معدل الفصل الحالي</div>
+                <div id="termGpa" class="gpa-stat-value accent">0.00</div>
+                <div class="gpa-stat-hint">متوسط درجات مواد هذا الترم فقط.</div>
+              </div>
+
+              <div class="card gpa-stat-card">
+                <div class="muted" style="font-size:0.8rem;">الساعات المتبقية</div>
+                <div id="remainingHours" class="gpa-stat-value danger">--</div>
+                <div class="gpa-stat-hint">عدد الساعات المتبقية لإكمال خطتك.</div>
+              </div>
+
+              <div class="card gpa-stat-card">
+                <div class="muted" style="font-size:0.8rem;">ساعات هذا الفصل</div>
+                <div id="termHours" class="gpa-stat-value">0</div>
+                <div class="gpa-stat-hint">إجمالي ساعات المواد المضافة لهذا الترم.</div>
+              </div>
+
+              <div class="card gpa-stat-card">
+                <div class="muted" style="font-size:0.8rem;">الإجمالي المنجز</div>
+                <div id="totalEarned" class="gpa-stat-value success">0</div>
+                <div class="gpa-stat-hint">الساعات المنجزة حتى لحظة الحساب.</div>
+              </div>
+            </div>
+
+            <!-- زر إعادة التعيين -->
+            <button
+              id="resetBtn"
+              class="btn-ghost"
+              type="button"
+              style="width:100%; margin-top:10px; color:var(--danger); border-color:var(--border);"
+            >
+              <span class="icon">↺</span>
+              <span>إعادة تعيين الحاسبة بالكامل</span>
+            </button>
+
+            <p class="muted" style="font-size:0.8rem; margin-top:8px;">
+              ملاحظة: يتم حفظ بياناتك تلقائياً في المتصفح، ويمكنك الرجوع لها لاحقاً حتى بعد إغلاق الصفحة.
+            </p>
+
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- سكربت التطبيق (يحتوي على GPAController) -->
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
